@@ -77,6 +77,7 @@ function rotatePiece(){if(state!=="running"||clearing||!current)return;const old
 function toggleSound(){soundOn=!soundOn;store(soundKey,soundOn?"on":"off");if(!soundOn)for(const sound of Object.values(sounds)){try{sound.pause();sound.currentTime=0}catch{}}updateUI()}
 $("start-btn").addEventListener("click",startGame);$("stop-btn").addEventListener("click",stopGame);$("reset-top-btn").addEventListener("click",resetGame);$("reset-btn").addEventListener("click",resetGame);$("sound-btn").addEventListener("click",toggleSound);
 $("left").addEventListener("click",()=>move(-1));$("right").addEventListener("click",()=>move(1));$("down").addEventListener("click",drop);$("rotate").addEventListener("click",rotatePiece);
-$("reset-highscore-btn").addEventListener("click",()=>{if(!confirm("最高記録をリセットしますか？"))return;highScore=0;store(highKey,0);$("highscore").textContent="0"});
+function resetHighScore(){highScore=0;store(highKey,0);$("highscore").textContent="0";$("status").textContent="最高記録をリセットしました。"}
+$("reset-highscore-btn").addEventListener("click",resetHighScore);
 document.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"].includes(e.key)||state!=="running")return;if(e.target?.closest?.("input,textarea,select"))return;e.preventDefault();if(e.key==="ArrowLeft")move(-1);else if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowDown")drop();else rotatePiece()});
 initBoard();draw();drawNext();updateScore();updateUI();
