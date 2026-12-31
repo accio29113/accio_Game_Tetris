@@ -40,11 +40,11 @@ const TETROMINOS = [
   ]
 ];
 const sounds={};
-for(const name of ["start","drop","clear","rotate","gameover","stop","reset"])sounds[name]=new Audio("sounds/"+name+".mp3");
+for(const name of ["start","drop","clear","rotate","gameover","stop","reset"])sounds[name]=new Audio("sounds/"+name+".mp3?v=20261231-sound");
 const highKey="accioTetrisHighScore",soundKey="accioJewelSound";
 let highScore=0,soundOn=true;
 try{highScore=Math.max(0,Number(localStorage.getItem(highKey))||0);soundOn=localStorage.getItem(soundKey)!=="off"}catch{}
-function playSE(name){if(!soundOn)return;const sound=sounds[name];try{sound.currentTime=0;sound.volume=.45;const p=sound.play();if(p&&p.catch)p.catch(()=>{})}catch{}}
+function playSE(name){if(!soundOn)return;const sound=sounds[name];try{sound.currentTime=0;sound.volume=1;const p=sound.play();if(p&&p.catch)p.catch(()=>{})}catch{}}
 function store(key,val){try{localStorage.setItem(key,String(val))}catch{}}
 let board=[],current=null,next=null,score=0,lines=0,level=1,state="ready",clearing=false,intervalId=null,clearTimer=null,epoch=0;
 const cells=[],mini=[];
